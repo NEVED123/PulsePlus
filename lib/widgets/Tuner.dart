@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:pulseplus/audio/pitch_engine.dart';
 
@@ -11,11 +13,24 @@ class Tuner extends StatefulWidget {
 }
 
 class _TunerState extends State<Tuner> {
+  double volume = 0;
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () => widget.pitchEngine.init(),
-      child: Text("Init Pitch Not Implemented Yet"),
+      onPressed: () async {
+        if (!widget.pitchEngine.isReady()) {
+          await widget.pitchEngine.init();
+          _pollPeriodically();
+        }
+      },
+      child: Text(volume == 0 ? "Init Pitch Engine" : volume.toString()),
     );
+  }
+
+  _pollPeriodically() {
+    Timer.periodic(Duration(milliseconds: 500), (_) async {
+      volume = await widget.pitchEngine.pollCurrVolume();
+      setState(() {});
+    });
   }
 }

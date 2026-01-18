@@ -32,13 +32,7 @@ class SoundEngine {
     ]
     
     init() throws {
-        do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, options: [.mixWithOthers])
-            try session.setPreferredIOBufferDuration(0.0029)
-            try session.setPreferredSampleRate(44100)
-            try session.setActive(true)
-            
+        do {            
             for name in audioFiles {
                 let url = Bundle.main.url(forResource: name, withExtension: "wav")!
                 let file = try AVAudioFile(forReading: url)

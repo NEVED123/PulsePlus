@@ -1,4 +1,5 @@
 import Flutter
+import AVFAudio
 import UIKit
 
 @main
@@ -10,7 +11,14 @@ import UIKit
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-
+        
+        do {
+            try setupAudioSession()
+        } catch let error {
+            NSLog("Error setting up audio session: \(error)")
+        }
+    
+        
     let controller : FlutterViewController = window?.rootViewController as! FlutterViewController
     let audioChannel = FlutterMethodChannel(name: "us.pulsepl/engine",
                                               binaryMessenger: controller.binaryMessenger)
@@ -80,11 +88,26 @@ import UIKit
             return
         }
         
+        if call.method == "poll" {
+            let samples: [Float] = (self?.pitchEngine?.pollForSamples())!
+            let data = Data(bytes: samples, count: samples.count * MemoryLayout<Float>.size)
+            let flutterData = FlutterStandardTypedData(float32: data)
+            result(flutterData)
+        }
+        
     })
-
+        
     GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
+    
+    private func setupAudioSession() throws {
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playAndRecord, options: [.mixWithOthers])
+        try session.setPreferredIOBufferDuration(0.0029)
+        try session.setPreferredSampleRate(44100)
+        try session.setActive(true)
+    }
 }
 
 

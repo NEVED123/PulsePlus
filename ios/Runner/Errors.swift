@@ -9,3 +9,9 @@ enum SoundError: Error {
     case initFailed
     case playFailed
 }
+
+enum PitchEngineError: Error {
+    case inputNodeNoInputs
+    case inputNodeNoSampleRate
+    case inpudeNodeNoChannels
+}
