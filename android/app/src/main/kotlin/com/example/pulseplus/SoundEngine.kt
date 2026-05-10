@@ -25,10 +25,12 @@ class SoundEngine(private val context: Context) {
 
     private val soundPoolIdMap = mutableMapOf<String, Int>()
     private var soundPool: SoundPool = SoundPool.Builder()
-        .setAudioAttributes(AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_MEDIA)
-            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-            .build())
+        .setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build()
+        )
         .setMaxStreams(100)
         .build()
 

@@ -4,7 +4,6 @@ import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import android.media.MediaPlayer
 
 class MainActivity: FlutterActivity() {
     private val SOUND_CHANNEL = "us.pulsepl/engine"
@@ -48,9 +47,24 @@ class MainActivity: FlutterActivity() {
             // This method is invoked on the main thread.
                 call, result ->
             if (call.method == "init") {
-                pitchEngine = PitchEngine()
+                pitchEngine = PitchEngine(this)
                 result.success(true)
                 return@setMethodCallHandler
+            }
+
+            if (call.method == "poll") {
+                if (pitchEngine == null) {
+                    result.error("Not Initiated", "Not Initiated", null)
+                    return@setMethodCallHandler
+                }
+                try {
+                    val floatArray = pitchEngine!!.poll()
+                    result.success(floatArray)
+                    return@setMethodCallHandler
+                } catch (e: Error) {
+                    result.error(e.message ?: "No Message" , e.message, null)
+                    return@setMethodCallHandler
+                }
             }
             else {
                 result.notImplemented()
