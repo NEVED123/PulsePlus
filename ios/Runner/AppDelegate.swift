@@ -95,6 +95,11 @@ import UIKit
             result(flutterData)
         }
         
+        if call.method == "getSampleRate" {
+            let sampleRate = (self?.pitchEngine?.getInputAudioSpecs())!
+            return result(NSNumber(value: sampleRate))
+        }
+        
     })
         
     GeneratedPluginRegistrant.register(with: self)
@@ -104,10 +109,8 @@ import UIKit
     private func setupAudioSession() throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, options: [.mixWithOthers])
-        try session.setPreferredIOBufferDuration(0.0029)
+        try session.setPreferredIOBufferDuration(0.093)
         try session.setPreferredSampleRate(44100)
         try session.setActive(true)
     }
 }
-
-

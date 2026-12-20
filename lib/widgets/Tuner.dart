@@ -13,7 +13,7 @@ class Tuner extends StatefulWidget {
 }
 
 class _TunerState extends State<Tuner> {
-  double volume = 0;
+  num volume = 0;
   @override
   Widget build(BuildContext context) {
     return TextButton(
@@ -29,7 +29,7 @@ class _TunerState extends State<Tuner> {
 
   _pollPeriodically() {
     Timer.periodic(Duration(milliseconds: 500), (_) async {
-      volume = await widget.pitchEngine.pollCurrVolume();
+      volume = await widget.pitchEngine.pollCurrPitch();
       setState(() {});
     });
   }
